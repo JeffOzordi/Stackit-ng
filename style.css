@@ -1,0 +1,113 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color-light: #FFCAE8;
+    --primary-color: #F59CCA;
+    --primary-color-dark: #CD5583;
+    --secondary-color: #c9c5c5;
+    --good-color: #0cdc16;
+    --text-color-headings: #1b0760;
+    --text-color-light: #FCF6FB;
+    --text-color-gray: #    ;
+    --bg-color: #;
+    --border-radius: 10px;  
+    --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+body { 
+    font-family: "Baloo Bhai 2", sans-serif;
+    font-size: 2.4rem;
+    line-height: 1.4;
+    color: var(--text-color-gray);  
+    min-height: 200vh;
+}
+
+/* typography */
+h1,
+h2,
+h3 {
+    color: #FCF6FB;
+    margin-bottom: .8rem;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+}
+
+h3 {
+    font-size: 2rem;
+}
+
+p{
+    font-size: 1.5rem;
+}
+
+em {
+    font-size: 150%;
+    color: #F59CCA;
+}
+
+@media (min-width: 768px) {
+    h1,
+    h2,
+    h3 {
+        margin-bottom: 1.8rem;
+    }
+
+    h1 {
+        font-size: 5rem;
+    }
+
+    h2 {
+        font-size: 4rem;
+    }
+
+    h3 {
+        font-size: 3rem;
+    }
+
+    p{
+        font-size: 1.8rem;
+    }
+
+}
+
+@media (min-width: 1024px) {
+    h1,
+    h2,
+    h3 {
+        margin-bottom: 2rem;
+    }
+
+    h1 {
+        font-size: 6rem;
+    }
+
+    h2 {
+        font-size: 5rem;
+    }
+
+    h3 {
+        font-size: 4rem;
+    }
+
+    p{
+        font-size: 2.2rem;
+    }
+
+}
