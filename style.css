@@ -193,7 +193,11 @@ em {
 
 
 .wrapper{
-    background: linear-gradient(130deg, var(--primary-color), var(--primary-color-light));
+    background: linear-gradient(
+        to bottom,
+        rgba(245,156,202,0.9),
+        rgba(245,156,202,0)
+    );
 }
 
 /* pointer */
@@ -248,6 +252,71 @@ a {
     }
 }
 
+/* badges */
+.badge {
+    border-radius: 20px;
+    padding: .5rem 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: 2rem;
+}
+
+.badge--small {
+    font-size: 1.5rem;
+}
+
+.badge--primary {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+.badge--primary-dark {
+    background-color: var(--primary-color-dark);
+    color: #fff;
+}
+.badge--outline {
+    border: 2px solid var(--primary-color-dark);
+    color: var(--primary-color-dark);
+}
+
+@media (min-width: 1024px) {
+    .badge {
+        font-size: 1.5rem;
+    }
+
+    .badge--small {
+        font-size: 1rem;
+    }
+}
+
+/* collapasible */
+.collapsible__header {
+    display: flex ;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.collapsible__icon {
+    cursor: pointer;
+    transform: rotate(0);
+    transition: all 0.2s ease;
+}
+
+.collapsible__content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.collapsible--expanded  .collapsible__icon{
+    transform: rotate(180deg);
+}
+
+.collapsible--expanded  .collapsible__content{
+    max-height: 100%;
+    opacity: 1;
+}
+
 /* navbars */
 .nav {
     font-family: "Pacifico", cursive;
@@ -255,7 +324,6 @@ a {
     justify-content: space-between;
     align-items: center;
     position: sticky;
-    /* overflow-X: hidden; */
     top: 1rem;
     z-index: 1000;
     background: rgba(255, 255, 255, 0.1); /* transparency */
@@ -268,11 +336,6 @@ a {
     width: 95%;
     max-width: 1024px;
     border-radius: 50px;
-}
-
-.nav_cover {
-    width: 100%;
-    background-color: var(--primary-color);
 }
 
 .nav__list {
@@ -315,7 +378,7 @@ a {
 
 @media (min-width: 768px) {
     .nav__toggler{
-        display: none;
+        display: none !important;
     }
 
     .nav__list {
@@ -406,15 +469,75 @@ a {
 }
 
 .btn--stretch {
-    padding-left: 4rem;
-    padding-right: 4rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+}
+
+@media (min-width: 767px) {
+    .btn--stretch {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
 }
 
 @media (min-width: 1024px) {
     .btn {
         font-size: 1.5rem;
+    }   
+}
+
+/* icons */
+.icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+.icon--container {
+    width: 80px;
+    height: 80px;
+    animation: rotation 4s linear infinite; 
+}
+
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(90deg);
+    }
+    50% {
+        transform: rotate(180deg);
+    }
+    75% {
+        transform: rotate(270deg);
+    }
+    100% {
+        transform: rotate(360deg);
     }
 }
+
+/* icons */
+.icon img {
+    width: 70px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+.icon--primary {
+    background-color: var(--primary-color);
+    color: var(--primary-color-dark);
+}
+
+.icon--outline {
+    background-color: transparent;
+    color: var(--primary-color-dark);
+    border: 3px solid var(--primary-color-dark);
+}
+
 
 /* hero */
 .hero__container {
@@ -423,9 +546,10 @@ a {
     font-weight: 800;
 }
 .hero__wrapper {
-    background: linear-gradient(130deg, var(--primary-color), var(--primary-color-light));
+    background: url(./resources/pastries_bg.jpg);
+    /* background: linear-gradient(130deg, var(--primary-color), var(--primary-color-light)); */
     width: 100%;
-    height: 100vh;
+    height: 105vh;
     object-fit: cover;
     overflow: hidden;
     background-position: center;
@@ -459,6 +583,7 @@ a {
 
 .hero__tagline {
     margin: 2rem 0 4rem;
+    /* color: var(--text-color-gray); */
 }
 
 .cta--btn {
@@ -475,15 +600,17 @@ a {
 }
 
 .hero__image {
-    width: 400px;
+    animation-delay: 3s;
+    width: 90%;
     height: auto;
     border-radius: 50px;
     margin: .8rem;
+    visibility: hidden;
     animation: float 2s infinite;
 }
 
 /* look for cooler animations */
-@keyframes float     {
+@keyframes float {
     0%{
         transform: translateY(-15px);
     }
@@ -522,4 +649,72 @@ a {
     .grid--1x3 {
         grid-template-columns: repeat(3, 1fr);
     }
+}
+
+
+/* animations */
+@keyframes slideIn--LR {
+    from {
+        opacity: 0;
+        visibility: visible;
+        transform: translateX(-300px);
+    }
+
+    to {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideIn--RL {
+    from {
+        opacity: 0;
+        visibility: visible;
+        transform: translateX(300px);
+    }
+
+    to {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+    }
+}
+
+.hero__content .slideIn--LR{
+    animation-delay: 2.35s;
+}
+
+.hero__image.slideIn--RL{
+    animation-delay: 3.35s;
+}
+
+.slideIn--LR{
+    animation: slideIn--LR  ease forwards;
+}
+
+.slideIn--RL{
+    animation: slideIn--RL  ease forwards;
+}
+
+.animation__duration-p5 {
+    animation-duration: .5s;
+}
+.animation__duration-1 {
+    animation-duration: 1s;
+}
+.animation__duration-1p5 {
+    animation-duration: 1.5s;
+}
+.animation__duration-2 {
+    animation-duration: 2s;
+}
+.animation__duration-2p5 {
+    animation-duration: 2.5s;
+}
+.animation__duration-3 {
+    animation-duration: 3s;
+}
+.animation__duration-3p5 {
+    animation-duration: 3s;
 }

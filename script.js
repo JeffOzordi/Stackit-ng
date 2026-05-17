@@ -2,6 +2,7 @@ window.addEventListener("load", () => {
 
     const loader = document.getElementById("loader");
     const content = document.getElementById("content");
+    // const heroImage = document.getElementById("hero__image");
 
     setTimeout(() => {
 
@@ -9,6 +10,13 @@ window.addEventListener("load", () => {
         content.classList.add("show");
 
     }, 2600);
+
+    // setTimeout(() => {
+
+    //     // loader.classList.add("hide");
+    //     heroImage.classList.add("show");
+
+    // }, 3600);
 
 });
 
@@ -48,3 +56,16 @@ document.querySelectorAll("a, button").forEach((el)=>{
         cursor.style.height = "20px";
     });
 });
+
+const collapsible = document.querySelectorAll(".collapsible");
+const navToggler = document.querySelector(".nav__toggler");
+collapsible.forEach((item) => 
+    item.addEventListener("click", function(){
+        this.classList.toggle("collapsible--expanded");
+    })
+); 
+
+navToggler.addEventListener('click', () => {
+  navToggler.classList.toggle('fa-bars')
+  navToggler.classList.toggle('fa-times')
+})
