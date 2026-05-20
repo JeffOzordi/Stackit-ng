@@ -21,14 +21,14 @@
             <div class="progress-bar">
                 <div id="progress" class="progress"> 
                     <!-- progress -->
-            </div>
-        </div> 
+                </div>
+            </div> 
         </div>
     </div>
     <div class="wrapper" id="content">
         <!-- navbar -->
         <nav class="nav collapsible">
-            <a href="#b"><img class="logo" src="./resources/Stackit_logo.png" alt=""></a>
+            <a href="#"><img class="logo" src="./resources/Stackit_logo.png" alt=""></a>
             <i class="fas fa-bars icon icon--primary collapsible__icon nav__toggler"></i>
             <ul class="list nav__list collapsible__content">
                 <li class="nav__item"><a href="#about">About Us</a></li>
@@ -37,7 +37,57 @@
                 <li class="nav__item"><a href="#contact">Contact Us</a></li>
             </ul>
         </nav>
-        <!-- hero -->
+        <!-- whatsapp  -->
+        <div class="whatsappAPI btn btn--primary-dark"><i class="fab fa-whatsapp icon"></i></div>
+        <div class="whatsapp-chat" id="whatsappChat">
+            <div class="chat-header">
+                <span class="icon icon--container icon--primary profile-container">
+                    <img src="./resources/Stackit_logo.png" class="profile-img">
+                </span>
+                <div class="chat-header-info">
+                    <h4>Stackit.ng</h4>
+                    <small>Typically replies within 10 minutes</small>
+                </div>
+                <span id="closeChat"><i class="fas fa-times"></i></span>
+            </div>
+
+            <div class="chat-body">
+                <div class="message">
+                    Hi 👋 Welcome to Stackit.ng, how can we help today?
+                    <span class="chat-time"></span>
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <input
+                    id="chatInput"
+                    type="text"
+                    placeholder="Type a message..."
+                >
+                <button id="sendBtn" class="btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="hero__container ">       
+            <div class="hero__wrapper skew-bottom-right">
+                <div class="container grid grid--1x2">
+                    <header class="block__header hero__content">
+                        <h2 class="block__heading slideIn--LR animation__duration-1p5">Abuja’s 1st Mobile Mini Pancake Cart</h2>
+                        <p class="hero__tagline slideIn--LR animation__duration-2"> Pancakes, popcorn, ice cream & more — we bring the fun to your events 🎉</p>
+                
+                        <div class="cta--btn">
+                            <a href="#" class="btn btn--outline btn--stretch slideIn--LR animation__duration-1p5">Check the vibe</a>
+                            <a href="#" class="btn btn--primary-dark btn--stretch slideIn--LR animation__duration-3">Book Us now</a>
+                        </div>
+                    </header>
+                    <div class="hero__image-container">   
+                        <img id="hero__image" class="hide hero__image slideIn--RL animation__duration-2" src="./resources/Eating donuts-amico.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="hero__container ">       
             <div class="hero__wrapper skew-bottom-right">
                 <div class="container grid grid--1x2">

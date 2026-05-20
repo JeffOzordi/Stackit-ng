@@ -2,7 +2,6 @@ window.addEventListener("load", () => {
 
     const loader = document.getElementById("loader");
     const content = document.getElementById("content");
-    // const heroImage = document.getElementById("hero__image");
 
     setTimeout(() => {
 
@@ -10,13 +9,6 @@ window.addEventListener("load", () => {
         content.classList.add("show");
 
     }, 2600);
-
-    // setTimeout(() => {
-
-    //     // loader.classList.add("hide");
-    //     heroImage.classList.add("show");
-
-    // }, 3600);
 
 });
 
@@ -34,11 +26,11 @@ document.addEventListener("mousemove", (e)=>{
 });
 
 function animate(){
-    currentX += (mouseX - currentX) * 0.1;
-    currentY += (mouseY - currentY) * 0.1;
+    currentX += (mouseX - currentX) * 0.25;
+    currentY += (mouseY - currentY) * 0.25;
 
-    cursor.style.left = `${currentX}px`;
-    cursor.style.top = `${currentY}px`;
+    cursor.style.transform =
+        `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
 
     requestAnimationFrame(animate);
 }
@@ -69,3 +61,48 @@ navToggler.addEventListener('click', () => {
   navToggler.classList.toggle('fa-bars')
   navToggler.classList.toggle('fa-times')
 })
+
+// whatsappp
+const whatsappBtn = document.querySelector(".whatsappAPI");
+const chatPopup = document.getElementById("whatsappChat");
+const closeChat = document.getElementById("closeChat");
+const sendBtn = document.getElementById("sendBtn");
+const inputEL = document.getElementById("chatInput");
+
+whatsappBtn.addEventListener("click", () => {
+    chatPopup.classList.toggle("show");
+});
+
+closeChat.addEventListener("click", () => {
+    chatPopup.classList.remove("show");
+});
+
+sendBtn.addEventListener('click', sendMessage)
+inputEL.addEventListener('keypress', (e) => {
+    if(e.key === 'Enter') {
+      sendMessage()
+    }
+});
+
+
+function sendMessage() {
+    const message = inputEL.value;
+
+    const phone = "+2348134595301";
+
+    window.open(
+        `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
+}
+
+const chatTime = document.querySelector(".chat-time");
+
+const now = new Date();
+
+const time = now.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit"
+});
+
+chatTime.textContent = time+ '✓✓';

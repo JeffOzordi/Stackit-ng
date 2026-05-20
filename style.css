@@ -30,7 +30,6 @@ body {
     font-size: 2.4rem;
     line-height: 1.4;
     color: var(--text-color-gray);  
-    min-height: 200vh;
 }
 
 /* typography */
@@ -132,7 +131,7 @@ em {
 
 .loader{
     position: relative;
-    width: 450px;
+    width: 350px;
     height: auto;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -149,8 +148,8 @@ em {
     position: absolute;
     top: 0;
     right: 0;
-    width: 140px;
-    height: 55px;
+    width: 115px;
+    height: 40px;
     background: #e7dde4;
     z-index: 2;
     border-radius: 20px;
@@ -162,7 +161,7 @@ em {
     border-radius: 10px;
     overflow: hidden;
     height: 10px;
-    width: 448px;
+    width: 348px;
 }
 
 .progress {
@@ -198,6 +197,7 @@ em {
         rgba(245,156,202,0.9),
         rgba(245,156,202,0)
     );
+    height: 1000vh;
 }
 
 /* pointer */
@@ -317,14 +317,200 @@ a {
     opacity: 1;
 }
 
+/* whatapp */
+.whatsappAPI {
+    display: inline-flex;
+    position: fixed;
+    bottom: 3%;
+    right: 4.5%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.1); /* transparency */
+    backdrop-filter: blur(10px);           /* glass effect */
+    -webkit-backdrop-filter: blur(10px);   /* Safari support */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* subtle edge */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border-radius: 50%; 
+    cursor: pointer;
+}
+
+.whatsappAPI.btn {
+    padding: .8rem;
+    border-radius: 50%;
+    font-size: 4rem;
+    width: auto; 
+}
+
+@media (min-width: 768px) {
+    .whatsappAPI {
+        right: 2.5%;
+    }
+}
+
+.whatsapp-chat{
+    position:fixed;
+    bottom: 14%;
+    right: 6%;
+
+    max-width: 320px;
+    width: 100%;
+    background:white;
+    border-radius:20px;
+
+    overflow:hidden;
+
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(30px);
+
+    transition:.3s;
+
+    z-index:1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 768px) {
+    .whatsapp-chat {
+        max-width: 450px;
+    }
+}
+
+.whatsapp-chat.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+.chat-header{
+    background:#075E54;
+    color:white;
+
+    padding:10px;
+
+    display:flex;
+    align-items:top;
+    position: relative;
+}
+.chat-header-info{
+    margin-left: .8rem;
+    display:flex;
+    justify-content: left;
+    flex-direction: column;
+}
+
+.profile-container{
+    position: relative;
+    display: inline-block;
+}
+
+.profile-img{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.profile-container::after{
+    content: "";
+
+    position: absolute;
+
+    bottom: 2px;
+    right: 2px;
+
+    width: 12px;
+    height: 12px;
+
+    background: #25D366; /* WhatsApp green */
+
+    border-radius: 50%;
+
+    border: 2px solid white;
+}
+
+.chat-header img {
+    width: 50px;
+    height: auto;
+}
+
+.chat-header .icon {
+    animation: none;
+}
+
+#closeChat {
+    cursor: pointer;
+    display: inline-flex;
+    position: fixed;
+    top: 4%;
+    right: 3%;
+    z-index: 1000
+}
+
+.chat-body{
+    padding: 10px;
+    min-height:100px;
+    background: url(./resources/afa5d5a3e6700941fe053ce2370b5cb8.jpg);
+}
+
+.message{
+    background:#d0d0d0;
+    padding:10px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    max-width: 50%;
+}
+
+.chat-time{
+    color: #646464;
+    display: block;
+    justify-self: right;
+}
+
+.chat-footer{
+    background:#f0f0f0;
+    padding: 5px;
+    display:flex;
+    gap: 5px;
+}
+
+.chat-footer input{
+    flex:1;
+    border: none;
+    border-radius: 20px;
+    outline:none;
+    padding:10px;
+}
+
+.chat-footer input:focus{
+    border: 1px solid #388795;
+}
+
+.chat-footer button {
+    padding: 1rem;
+    border-radius: 30px;
+    background-color: #21940f;
+    border: none;
+    cursor: pointer;
+}
+
+.chat-footer button {
+    padding: .8rem;
+    border-radius: 30px;
+    background-color: #21940f;
+    border: none;
+    cursor: pointer;
+}
+
 /* navbars */
 .nav {
     font-family: "Pacifico", cursive;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: sticky;
+    position: fixed;
     top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    /* top: .6rem; */
     z-index: 1000;
     background: rgba(255, 255, 255, 0.1); /* transparency */
     backdrop-filter: blur(10px);           /* glass effect */
@@ -419,8 +605,8 @@ a {
 .btn {
     border: none;
     padding: 1rem 1.5rem;
-    border-radius: 20px;
-    font-size: 2rem;
+    border-radius: 30px;
+    font-size: 1.5rem;
     font-weight: bold;
     cursor: pointer;
     white-space: nowrap;
@@ -469,11 +655,11 @@ a {
 }
 
 .btn--stretch {
-    padding-left: 3rem;
-    padding-right: 3rem;
+    padding-left: 4rem;
+    padding-right: 4rem;
 }
 
-@media (min-width: 767px) {
+@media (max-width: 767px) {
     .btn--stretch {
         padding-left: 1.5rem;
         padding-right: 1.5rem;
@@ -482,7 +668,7 @@ a {
 
 @media (min-width: 1024px) {
     .btn {
-        font-size: 1.5rem;
+        font-size: 2rem;
     }   
 }
 
@@ -554,7 +740,8 @@ a {
     overflow: hidden;
     background-position: center;
     background-size: cover;
-    padding: 1.5rem 2rem;    
+    position: relative;
+    padding: 6.5rem 2rem;    
 }
 
 .skew-bottom-right {
@@ -592,16 +779,15 @@ a {
 }
 
 .hero__image-container{
-    margin-top: 1rem;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: end;
     flex-wrap: wrap;
+    
 }
-
 .hero__image {
     animation-delay: 3s;
-    width: 90%;
+    width: 100%;
     height: auto;
     border-radius: 50px;
     margin: .8rem;
