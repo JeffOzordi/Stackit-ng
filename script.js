@@ -37,7 +37,7 @@ function animate(){
 
 animate();
 
-document.querySelectorAll("a, button").forEach((el)=>{
+document.querySelectorAll("a, button, .icon").forEach((el)=>{
     el.addEventListener("mouseenter", ()=>{
         cursor.style.width = "50px";
         cursor.style.height = "50px";
