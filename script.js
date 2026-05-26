@@ -39,8 +39,8 @@ animate();
 
 document.querySelectorAll("a, button, .icon").forEach((el)=>{
     el.addEventListener("mouseenter", ()=>{
-        cursor.style.width = "50px";
-        cursor.style.height = "50px";
+        cursor.style.width = "40px";
+        cursor.style.height = "40px";
     });
 
     el.addEventListener("mouseleave", ()=>{
@@ -88,7 +88,7 @@ inputEL.addEventListener('keypress', (e) => {
 function sendMessage() {
     const message = inputEL.value;
 
-    const phone = "+2348134595301";
+    const phone = "+234913364912";
 
     window.open(
         `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
@@ -106,3 +106,48 @@ const time = now.toLocaleTimeString([], {
 });
 
 chatTime.textContent = time+ '✓✓';
+
+const observer = new IntersectionObserver((entries)=>{
+
+    entries.forEach((entry)=>{
+
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+
+    });
+
+},{
+    threshold:0.35
+});
+
+const hiddenElements =
+document.querySelectorAll(".hidden");
+
+hiddenElements.forEach((el)=>{
+    observer.observe(el);
+});
+
+const images = [
+    "./resources/jeff.png",
+    "./resources/jeff-2.png",
+    "./resources/jeff-3.png",
+    "./resources/jeff-4.png",
+    "./resources/no_bg.png" 
+];
+
+const heroImage = document.getElementById("qwert");
+
+let currentIndex = 0;
+
+setInterval(() => {
+    currentIndex++;
+
+    // Loop back to first image if we reach the end
+    if (currentIndex >= images.length) {
+        currentIndex = 0;
+    }
+
+    heroImage.src = images[currentIndex];
+
+}, 4000); 

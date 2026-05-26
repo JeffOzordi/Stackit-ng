@@ -14,7 +14,7 @@
     --good-color: #0cdc16;
     --text-color-headings: #1b0760;
     --text-color-light: #FCF6FB;
-    --text-color-gray: #    ;
+    --text-color-gray: #6a6a6a    ;
     --bg-color: #;
     --border-radius: 10px;  
     --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -320,9 +320,9 @@ a {
 
 /* whatsapp */
 .whatsappAPI {
-    display: inline-flex;
+    display: block;
     position: fixed;
-    bottom: 1%;
+    top: 8%;
     right: 2.5%;
     z-index: 1000;
     background: rgba(255, 255, 255, 0.1); /* transparency */
@@ -341,15 +341,9 @@ a {
     width: auto; 
 }
 
-@media (min-width: 768px) {
-    .whatsappAPI {
-        right: 2.5%;
-    }
-}
-
 .whatsapp-chat{
     position:fixed;
-    bottom: 14%;
+    top: 3%;
     right: 2.5%;
 
     max-width: 310px;
@@ -370,16 +364,20 @@ a {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-@media (min-width: 768px) {
-    .whatsapp-chat {
-        max-width: 450px;
-    }
-}
-
 .whatsapp-chat.show{
     opacity:1;
     visibility:visible;
     transform:translateY(0);
+}
+
+@media (min-width: 768px) {
+    .whatsappAPI {
+        right: 2.5%;
+    }
+
+    .whatsapp-chat {
+        max-width: 450px;
+    }
 }
 
 .chat-header{
@@ -504,6 +502,18 @@ a {
     background-color: #25D366;
     border: none;
     cursor: pointer;
+}
+
+/* hide and show */
+.hidden{
+    opacity:0;
+    transform: translateY(50px);
+    transition: all 1.8s ease;
+}
+
+.show{
+    opacity:1;
+    transform: translateY(0);
 }
 
 /* navbars */
@@ -833,7 +843,7 @@ a {
 
 .hero__tagline {
     margin: 2rem 0 4rem;
-    /* color: var(--text-color-gray); */
+    color: var(--text-color-light);
 }
 
 .cta--btn {
@@ -844,32 +854,17 @@ a {
 .hero__image-container{
     display: flex;
     justify-content: center;
-    align-items: end;
-    flex-wrap: wrap;
+    align-items: center;
+    /* flex-wrap: wrap; */
     
 }
 .hero__image {
     animation-delay: 3s;
-    width: 100%;
+    width: 90%;
     height: auto;
-    border-radius: 50px;
+    /* border-radius: 50px; */
     margin: .8rem;
     visibility: hidden;
-    animation: float 2s infinite;
-}
-
-/* look for cooler animations */
-@keyframes float {
-    0%{
-        transform: translateY(-15px);
-    }
-
-    50%{
-        transform: translateY(0px);
-    }
-    100%{
-        transform: translateY(-15px);
-    }
 }
 
 @media (min-width: 768px) {
@@ -1006,17 +1001,17 @@ a {
 /* about founder */  
 .about__container {
     padding: 2rem 3rem;
-    /* min-height: 80vh; */
     background-color: #FCF6FB;
 }
 
 .card {
     border-radius: 20px;
-    padding: 2rem;
+    padding: 0 2rem;
 }
 
 .founder {
     box-shadow: 0 8px 16px var(--primary-color);
+    animation: slideIn--Z 1s linear;
 }
 
 .founder-name__badge {
@@ -1037,16 +1032,62 @@ a {
 
     }
 }
+
+@keyframes slideIn--Z {
+    0%{
+        transform: scale(.9);
+        opacity: 0;
+    }
+    100%{
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn--DU {
+    0% {
+        opacity: 0;
+        transform: translateY(300px);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .founder_img  {
     position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+    transform: scale(.9);
+    animation-delay: .55s;
 }
- 
-.founder_img > img {
+
+.founder_img {
+    z-index: 10;
     width: 100%;
     height: 400px;
     object-fit: cover;
     border: 5px solid var(--primary-color);
+    box-shadow: 0 8px 12px var(--primary-color);
     border-radius: 20px;
+     background: linear-gradient(300deg, var(--primary-color-light), var(--primary-color));
+    } 
+    
+.qwert{      
+    display: flex;
+    justify-content: baseline;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;  
+    animation: slideIn--DU 4s infinite;
 }
 
 .founder_img .icon {
@@ -1079,13 +1120,18 @@ a {
     display: flex;
     align-items: center;
     font-weight: 600;
+    color: #1a1a1a;
     font-size: 1.5rem;
 }
 
 @media (min-width: 768px) {
-    .founder_img > img {
+    .founder_img {
         width: 100%;
         height: 450px;
+    }
+    .founder_img > img {
+        width: 100%;
+        height: 100%;
     }
 
     .founder_img .icon {
@@ -1098,7 +1144,7 @@ a {
     .founder_img .badge {
         font-size: 2rem;
         position: absolute;
-        bottom: 1.5rem;
+        bottom: 0rem;
         left: 3rem;
         transform: rotate(-10deg);
     }
@@ -1125,14 +1171,18 @@ a {
     }
 }
 @media (min-width: 1024px) {
-    .founder_img > img {
+    .founder_img  {
         width: 100%;
         height: 550px;
+    }
+    .founder_img > img {
+        width: 100%;
+        height: 100%;
     }
     .founder_img .badge {
         font-size: 2rem;
         position: absolute;
-        /* bottom: 2rem; */
+        bottom: 0rem;
         left: 5rem;
         transform: rotate(-10deg);
     }
@@ -1150,14 +1200,18 @@ a {
     }
 }
 @media (min-width: 1440px) {
-    .founder_img > img {
+    .founder_img {
         width: 100%;
         height: 600px;
+    }
+    .founder_img > img {
+        width: 100%;
+        height: 80%;
     }
     .founder_img .badge {
         font-size: 2rem;
         position: absolute;
-        bottom: .8rem;
+        bottom: 0rem;
         left: 50px;
         transform: rotate(-10deg);
     }
