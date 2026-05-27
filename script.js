@@ -95,7 +95,7 @@ inputEL.addEventListener('keypress', (e) => {
 function sendMessage() {
     const message = inputEL.value;
 
-    const phone = "234913364912";
+    const phone = "+234913364912";
 
     window.open(
         `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
