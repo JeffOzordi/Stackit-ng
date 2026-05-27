@@ -6,7 +6,14 @@ window.addEventListener("load", () => {
     setTimeout(() => {
 
         loader.classList.add("hide");
-        content.classList.add("show");
+        // content.classList.add("show");
+
+        // remove after fade animation ends
+        setTimeout(() => {
+            loader.remove();
+            console.log("Loader removed");
+            console.log(document.getElementById("loader"));
+        }, 600);
 
     }, 2600);
 
@@ -88,7 +95,7 @@ inputEL.addEventListener('keypress', (e) => {
 function sendMessage() {
     const message = inputEL.value;
 
-    const phone = "+234913364912";
+    const phone = "234913364912";
 
     window.open(
         `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
@@ -151,3 +158,30 @@ setInterval(() => {
     heroImage.src = images[currentIndex];
 
 }, 4000); 
+
+const meal = document.querySelectorAll(".meal-info");
+
+function getRandomImage(excludeIndex = -1) {
+    let index;
+    do {
+        index = Math.floor(Math.random() * meal.length);
+    } while (index === excludeIndex);
+    return index;
+}
+
+let lastIndex = -1;
+
+function runTeaseCycle() {
+    const index = getRandomImage(lastIndex);
+
+    const img = meal[index];
+    img.classList.add("tease");
+
+    setTimeout(() => {
+        img.classList.remove("tease");
+        lastIndex = index;
+        runTeaseCycle(); // repeat cycle
+    }, 2000);
+}
+
+runTeaseCycle();
