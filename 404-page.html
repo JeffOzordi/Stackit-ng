@@ -31,7 +31,6 @@
         width: 100%;
         max-width: 55rem;
         margin-bottom: 1.5rem;
-        border: 2px solid red;
     }
 
     h1 {
@@ -68,7 +67,7 @@
             transform: translateY(-10px);
         }
     }
-    
+
     a:hover {
         box-shadow: 0 4px 8px rgba(0, 0, 0,.2);
     }
@@ -88,13 +87,28 @@
             font-size: .9rem;
         }
     }
+
+    .flex{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    
+    @media (min-width: 768px) {
+        .flex{
+            flex-direction: row;
+        }
+    }
     </style>
 </head>
 <body>
-    <a href="./Stackit-ng.html"><i class="far fa-home"></i>  Back to home</a>
-    <img src="/resources/404 Error with a cute animal-bro.png" alt="404 illustration">
+    <div class="flex">
+        <a href="./Stackit-ng.html"><i class="far fa-home"></i>  Back to home</a>
+        <img src="/resources/404 Error with a cute animal-bro.png" alt="404 illustration">
+        <a href=""><i class="fa-solid fa-arrow-rotate-right"></i>  Try again</a>
+    </div>
     <h1>Oops! page not found 👀</h1>
     <p>Looks like you and the cat got stuck </p>
-    <a href=""><i class="fa-solid fa-arrow-rotate-right"></i>  Try again</a>
 </body>
 </html>

@@ -185,3 +185,30 @@ function runTeaseCycle() {
 }
 
 runTeaseCycle();
+
+const deliveriesBtn = document.getElementById("deliveries-icon")
+const cateringBtn = document.getElementById("catering-icon")
+const eventsBtn = document.getElementById("events-icon")
+
+const deliveriesEl = document.getElementById("deliveries")
+const cateringEl = document.getElementById("catering")
+const eventsEl = document.getElementById("events")
+
+deliveriesBtn.addEventListener('click', () => {
+    deliveriesEl.classList.toggle('show');
+    cateringEl.classList.remove('show');
+    eventsEl.classList.remove('show');
+});
+
+cateringBtn.addEventListener('click', () => {
+    cateringEl.classList.toggle('show');
+    deliveriesEl.classList.remove('show');
+    eventsEl.classList.remove('show');
+});
+
+eventsBtn.addEventListener('click', () => {
+    console.log("events")
+    eventsEl.classList.toggle('show')
+    cateringEl.classList.remove('show')
+    deliveriesEl.classList.remove('show')
+});
