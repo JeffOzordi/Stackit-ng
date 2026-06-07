@@ -401,6 +401,26 @@ a {
     cursor: pointer;
 }
 
+.notification{
+    font-size: 1.2rem;
+    position: absolute;
+
+    top: -2px;
+    right: 1px;
+
+    width: 1.6rem;
+    height: 1.6rem;
+
+    background: red; 
+
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: none;
+    transition: none;
+}
+
 .whatsappAPI.btn {
     padding: .8rem;
     border-radius: 50%;
@@ -440,18 +460,22 @@ a {
 .chat-header{
     background:#075E54;
     color:white;
-
-    padding:10px;
-
+    
+    padding: 5px;
+    
     display:flex;
     align-items:top;
     position: relative;
 }
+
 .chat-header-info{
-    margin-left: .8rem;
+    padding:  10px 0;
     display:flex;
-    justify-content: left;
+    justify-content: space-between;
     flex-direction: column;
+}
+.chat-header-info small{
+    font-size: small;
 }
 
 .profile-container{
@@ -517,6 +541,13 @@ a {
     box-shadow: 8px 8px 8px 2px rgba(0, 0, 0, 0.3);
     position: relative;
     display: inline-block;
+    font-size: 60%;
+}
+
+@media (min-width: 1024px) {
+    .message {
+        font-size: 100%;
+    }
 }
 
 .chat-time{
@@ -593,6 +624,9 @@ a {
     opacity:0;
     transform: translateY(50px);
     transition: all 1.8s ease;
+}
+.hide{
+    opacity:0;
 }
 
 .show{
@@ -842,7 +876,7 @@ a {
     position: absolute;
     top: -55%;
     left: 14%;
-    transform: rotate(4deg);
+    /* transform: rotate(4deg); */
 }
 
 @media (min-width: 425px) {
@@ -862,7 +896,6 @@ a {
         position: absolute;
         top: -40%;
         left: 12%;
-        transform: rotate(4deg);
     }
 }
 
@@ -877,8 +910,7 @@ a {
     position: absolute;
     top: -45%;
     left: 12%;
-    transform: rotate(4deg);
-}
+    }
 }
 
 
@@ -899,6 +931,12 @@ a {
     background-size: cover;
     position: relative;
     padding: 6.5rem 2rem;    
+}
+
+@media (min-width: 1024px) {
+    .hero__wrapper{
+        height: 105vh;
+    }
 }
 
 .skew-bottom-right {
@@ -1062,8 +1100,16 @@ a {
 
 .media__quote {
     color: var(--text-color-light);
-    font-family: cursive;
     margin-bottom: 2rem;
+}
+
+bigger{
+    font-size: larger;
+    font-weight: bolder;
+}
+smaller{
+    font-size: smaller;
+    font-family: cursive;
 }
 
 /* grid */
@@ -1433,6 +1479,7 @@ a {
 
 .star__container {
     text-align: center;
+    color: var(--primary-color-dark);
 }
 
 .card_img img{
@@ -1452,7 +1499,7 @@ a {
 .testimonials {
     background-color: var(--primary-color-dark);
     box-shadow: var(--box-shadow);
-    font-family: cursive;
+    /* font-family: cursive; */
 }
 
 .testimonial {
@@ -1482,6 +1529,11 @@ a {
     align-items: center;
 }
 
+.info a{
+    
+    color: var(--primary-color-dark);
+}
+
 .info h4 {
     font-size: 1.5rem;
     margin-bottom: 3px;
@@ -1493,7 +1545,6 @@ a {
     padding: 0;
     margin: 0;
     font-size: 1.3rem;
-    color: var(--primary-color-dark);
 }
 
 .testimonial__image-container {
@@ -1737,7 +1788,7 @@ a {
     box-shadow: var(--box-shadow);
     overflow-y: auto;
     height: 300px;
-    transition: all 0.3s ease;
+    width: 95vw;
     opacity:0;
     transform: translateY(50px);
     transition: all 1.2s ease;
@@ -1821,6 +1872,10 @@ a {
 }
 
 @media (min-width: 768px) {
+    .card-plan{
+        width: 98vw;
+    }
+
     .footer-line {
         margin-top: 1.6rem;
         font-size: 2rem;

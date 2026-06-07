@@ -71,6 +71,7 @@ navToggler.addEventListener('click', () => {
 
 // whatsappp
 const whatsappBtn = document.querySelector(".whatsappAPI");
+const notification = document.querySelector(".notification");
 const chatPopup = document.getElementById("whatsappChat");
 const closeChat = document.getElementById("closeChat");
 const sendBtn = document.getElementById("sendBtn");
@@ -78,6 +79,7 @@ const inputEL = document.getElementById("chatInput");
 
 whatsappBtn.addEventListener("click", () => {
     chatPopup.classList.toggle("show");
+    notification.classList.add("hide");
 });
 
 closeChat.addEventListener("click", () => {
@@ -95,7 +97,7 @@ inputEL.addEventListener('keypress', (e) => {
 function sendMessage() {
     const message = inputEL.value;
 
-    const phone = "+234913364912";
+    const phone = "2349133644912";
 
     window.open(
         `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
