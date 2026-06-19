@@ -294,7 +294,7 @@ a {
 
 /* callout */
 .callout {
-    padding:  2rem 2rem 1rem;  
+    padding:  2rem 1rem 1rem;  
     color: var(--text-color-light);
 }
 
@@ -469,10 +469,14 @@ a {
 }
 
 .chat-header-info{
-    padding:  10px 0;
+    padding:  2rem 0 0;
     display:flex;
     justify-content: space-between;
     flex-direction: column;
+}
+.chat-header-info h4{
+    font-size: 3rem;
+
 }
 .chat-header-info small{
     font-size: small;
@@ -481,12 +485,6 @@ a {
 .profile-container{
     position: relative;
     display: inline-block;
-}
-
-.profile-img{
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
 }
 
 .profile-container::after{
@@ -526,14 +524,14 @@ a {
 }
 
 .chat-body{
-    padding: 15px;
-    min-height:100px;
+    padding: 1rem;
+    min-height: 100px;
     background: url(./resources/afa5d5a3e6700941fe053ce2370b5cb8.jpg);
 }
 
 .message{
     background:#FCF6FB;
-    padding:10px;
+    padding: .8rem;
     border-bottom-left-radius: 20px;
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
@@ -545,16 +543,30 @@ a {
 }
 
 .chat-time{
-    color: #646464;
     display: block;
+    position: relative;
     justify-self: right;
+}
+
+.chat-time::before{
+    content: "✓";
+    color: #76c4d1;
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+}
+.chat-time::after{
+    content: "✓";
+    color: #76c4d1;
+    position: absolute;
+    bottom: 0px;
+    right: 5px;
 }
 
 .chat-footer{
     background:#f0f0f0;
-    padding: 5px;
+    padding: .5rem 0 .5rem .5rem;
     display:flex;
-    gap: 5px;
 }
 
 .chat-footer input{
@@ -569,22 +581,20 @@ a {
     border: 1px solid #388795;
 }
 
-.chat-footer button {
-    padding: 1rem;
-    border-radius: 30px;
+.chat-footer .btn {
+    padding: 1rem .8rem;
+    margin: .4rem;
+    border-radius: 50%;
     background-color: #25D366;
     color: #f0f0f0;
     border: none;
     cursor: pointer;
 }
 
-.chat-footer button {
-    padding: .8rem;
-    border-radius: 30px;
-    background-color: #25D366;
-    border: none;
-    cursor: pointer;
+.chat-footer .btn i {
+    transform: rotate(40deg);
 }
+
 
 @media (min-width: 768px) {
     .whatsappAPI {
@@ -593,9 +603,9 @@ a {
     }
     
     .whatsapp-chat {
-        bottom: 14  .5%;
+        bottom: 14.5%;
         right: 4.5%;
-        max-width: 40%;
+        max-width: 450px;
     }
 
     .message {
@@ -605,7 +615,7 @@ a {
 
 @media (min-width: 1024px) {
     .whatsapp-chat {
-        bottom: 15%;
+        bottom: 14%;
     }
     
     .message {
@@ -814,8 +824,8 @@ a {
 }
 
 .icon--container {
-    width: 80px;
-    height: 80px;
+    width: 70px;
+    height: 70px;
     animation: rotation 4s linear infinite; 
 }
 
@@ -839,8 +849,8 @@ a {
 
 /* icons */
 .icon img {
-    width: 70px;
-    height: 35px;
+    width: 100%;
+    height: 55%;
     border-radius: 50%;
 }
 
@@ -1274,15 +1284,8 @@ smaller{
     }
 
     .icon--container {
-        width: 100px;
-        height: 100px;
-    }
-
-
-    .icon img {
-        width: 100px;
-        height: 50px;
-        border-radius: 50%;
+        width: 80px;
+        height: 80px;
     }
 
     .founder__body {
@@ -1493,7 +1496,13 @@ smaller{
 .testimonials {
     background-color: var(--primary-color-dark);
     box-shadow: var(--box-shadow);
-    /* font-family: cursive; */
+}
+
+.testimonials .media__title{
+    text-align: center;
+}
+.testimonials .media__quote{
+    text-align: justify;
 }
 
 .testimonial {
@@ -1861,8 +1870,8 @@ smaller{
 .footer-line{
     display: flex;
     justify-content: space-between;
-    margin-top: 1.2rem;
-    font-size: 1rem;
+    margin-top: 1rem;
+    font-size: 1.4rem;
 }
 
 @media (min-width: 768px) {
@@ -1871,7 +1880,7 @@ smaller{
     }
 
     .footer-line {
-        margin-top: 1.6rem;
+        margin-top: 1.4rem;
         font-size: 2rem;
     }
 }

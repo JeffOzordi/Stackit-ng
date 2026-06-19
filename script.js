@@ -114,7 +114,7 @@ const time = now.toLocaleTimeString([], {
     minute: "2-digit"
 });
 
-chatTime.textContent = time+ '✓✓';
+chatTime.textContent = time+ '✓';
 
 const observer = new IntersectionObserver((entries)=>{
 
